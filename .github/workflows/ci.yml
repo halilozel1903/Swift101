@@ -18,7 +18,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Swift version
         run: swift --version
       - name: Run every playground
@@ -33,7 +33,7 @@ jobs:
       matrix:
         app: [CatYearsFind, HowManyFingers]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build ${{ matrix.app }}
         run: |
           xcodebuild build \
