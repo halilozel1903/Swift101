@@ -2,20 +2,28 @@
 
 [![CI](https://github.com/halilozel1903/Swift101/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/Swift101/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Swift](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![Playgrounds](https://img.shields.io/badge/playgrounds-30-blue)
 
 ![Screenshot](https://i.pinimg.com/originals/9d/94/a5/9d94a53738b84d6c0e5ab094bcfe2af1.png)
 
-## The goal of the project ℹ️
+A beginner-friendly path through **Swift 6**: 30 short playgrounds that each cover one language topic, plus two small iOS apps that put the basics to use. Every example is small enough to read in a few minutes and runs on its own.
 
-Starting with the most basic topics related to **Swift 6**, learning advanced topics, and keeping small interactive examples together in one place.
+## What you'll learn 🎯
 
-## Content of the Project 🤨
+- Values and types: variables, constants, strings, numbers, booleans, type casting and conversion
+- Collections: arrays, dictionaries and sets
+- Control flow: `if`/`else`, `switch`, `for` and `while` loops
+- Functions, classes, structures, enumerations and methods
+- Optionals and safe unwrapping
 
-This repository contains playgrounds and sample iOS applications about the basics of programming with **Swift 6**.
+Swift itself runs on iPhone, iPad, Mac, Apple TV, Apple Watch, Linux, Windows, servers and WebAssembly, so these basics carry over to all of them.
 
-## What kind of apps can you develop? 📱 💻 📺 ⌚️
+## Requirements 📋
 
-You can develop applications for desktop, mobile, tablet, TV, smart watches, servers, embedded devices, and WebAssembly with Swift.
+- Xcode 16 or newer (Swift 6 toolchain) to open the playgrounds and the sample apps
+- Or any Swift 6 toolchain from [swift.org](https://www.swift.org/install/) to run the playgrounds from the terminal
+- The sample apps target iOS 15.0 or newer
 
 ## Project Topics 🏆
 
@@ -70,9 +78,13 @@ You can develop applications for desktop, mobile, tablet, TV, smart watches, ser
 4. [Swift Package Manager](https://www.swift.org/documentation/package-manager/)
 5. [Swift Evolution](https://www.swift.org/swift-evolution/)
 
+## Contributing 🤝
+
+Issues and pull requests are welcome, from typo fixes to new lessons. Please run `scripts/run-playgrounds.sh` before you send a pull request so every playground still compiles.
+
 ## Donation 💸
 
-If this project helps you reduce development time, you can give me a cup of coffee. ☕
+If this project helps you, you can buy me a cup of coffee. ☕
 
 [![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
 
