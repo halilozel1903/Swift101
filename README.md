@@ -1,5 +1,8 @@
 # Swift 101 Tutorial 📱
 
+[![CI](https://github.com/halilozel1903/Swift101/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/Swift101/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 ![Screenshot](https://i.pinimg.com/originals/9d/94/a5/9d94a53738b84d6c0e5ab094bcfe2af1.png)
 
 ## The goal of the project ℹ️
@@ -57,6 +60,7 @@ You can develop applications for desktop, mobile, tablet, TV, smart watches, ser
 - Open any `.playground` directory in Xcode to run the lesson interactively.
 - Open `HowManyFingers/HowManyFingers.xcodeproj` or `CatYearsFind/CatYearsFind.xcodeproj` in Xcode to run the sample iOS apps.
 - The playground examples use `Foundation` instead of `UIKit`, so the language-only samples can also be checked by the Swift command-line tool.
+- To run every playground from the terminal at once: `scripts/run-playgrounds.sh`. GitHub Actions runs the same script and builds the two sample apps on every push.
 
 ## Resources 📚
 
@@ -73,6 +77,8 @@ If this project helps you reduce development time, you can give me a cup of coff
 [![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
 
 ## License 💁🏻‍♂️
+
+Released under the [MIT License](LICENSE).
 
 ```text
 MIT License
