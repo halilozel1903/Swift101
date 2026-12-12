@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  playgrounds:
+    name: Run playgrounds
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swift version
+        run: swift --version
+      - name: Run every playground
+        run: scripts/run-playgrounds.sh
+
+  apps:
+    name: Build sample apps
+    runs-on: macos-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [CatYearsFind, HowManyFingers]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.app }}
+        run: |
+          xcodebuild build \
+            -project "${{ matrix.app }}/${{ matrix.app }}.xcodeproj" \
+            -target "${{ matrix.app }}" \
+            -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO
