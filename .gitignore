@@ -16,3 +16,6 @@ build/
 .swiftpm/
 .build/
 Package.resolved
+/screenshots/
+/build/
+/.github/ui-tests/UITests.xcodeproj/

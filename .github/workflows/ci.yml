@@ -2,42 +2,46 @@ name: CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [master]
   pull_request:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-permissions:
-  contents: read
-
 jobs:
-  playgrounds:
-    name: Run playgrounds
-    runs-on: macos-latest
-    timeout-minutes: 20
+  lessons:
+    name: Run every lesson
+    runs-on: ubuntu-latest
+    container: swift:6.4
     steps:
-      - uses: actions/checkout@v5
-      - name: Swift version
-        run: swift --version
-      - name: Run every playground
-        run: scripts/run-playgrounds.sh
+      - uses: actions/checkout@v7
+      - run: scripts/check-lessons.sh
 
-  apps:
-    name: Build sample apps
-    runs-on: macos-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        app: [CatYearsFind, HowManyFingers]
+  launch:
+    name: Build and test the apps
+    permissions:
+      contents: write # PREVIEW
+    runs-on: xcode-27
     steps:
-      - uses: actions/checkout@v5
-      - name: Build ${{ matrix.app }}
+      - uses: actions/checkout@v7
+      - run: bash .github/scripts/test.sh
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots
+          path: screenshots/
+
+      # PREVIEW-START
+      - name: Push the screenshots to a preview branch
+        if: always()
         run: |
-          xcodebuild build \
-            -project "${{ matrix.app }}/${{ matrix.app }}.xcodeproj" \
-            -target "${{ matrix.app }}" \
-            -sdk iphonesimulator \
-            CODE_SIGNING_ALLOWED=NO
+          git checkout -q --orphan ci-screenshots
+          git rm -rfq --cached .
+          git add -f screenshots
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots"
+          git push -qf origin ci-screenshots
+      # PREVIEW-END
