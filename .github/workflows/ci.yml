@@ -23,8 +23,6 @@ jobs:
 
   launch:
     name: Build and test the apps
-    permissions:
-      contents: write # PREVIEW
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v7
@@ -34,14 +32,3 @@ jobs:
         with:
           name: screenshots
           path: screenshots/
-
-      # PREVIEW-START
-      - name: Push the screenshots to a preview branch
-        if: always()
-        run: |
-          git checkout -q --orphan ci-screenshots
-          git rm -rfq --cached .
-          git add -f screenshots
-          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots"
-          git push -qf origin ci-screenshots
-      # PREVIEW-END
